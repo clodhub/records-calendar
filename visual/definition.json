@@ -1,0 +1,45 @@
+{
+  "id": "com.clodhub.records-calendar",
+  "name": "Records calendar",
+  "kind": "component",
+  "status": "example",
+  "package": "pkg:clod/com.clodhub/records-calendar",
+  "version": "0.1.0",
+  "ports": [
+    {
+      "id": "records",
+      "name": "Records",
+      "direction": "input",
+      "kind": "interface",
+      "type": "com.clodhub/records",
+      "version": "1.0.0",
+      "required": false,
+      "cardinality": "one"
+    },
+    {
+      "id": "calendar",
+      "name": "Calendar",
+      "direction": "output",
+      "kind": "interface",
+      "type": "com.clodhub/calendar",
+      "version": "1.0.0"
+    }
+  ],
+  "settings": [
+    {
+      "id": "privateKey",
+      "name": "Privatekey",
+      "type": "string",
+      "required": false,
+      "secret": true
+    },
+    {
+      "id": "collection",
+      "name": "Collection",
+      "type": "string",
+      "required": false,
+      "secret": false,
+      "default": "calendarEvents"
+    }
+  ]
+}

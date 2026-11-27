@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "jobs": [
+    "calendar"
+  ],
+  "profiles": [
+    {
+      "id": "shop",
+      "load": {},
+      "cost": "none",
+      "regions": [
+        "any"
+      ],
+      "compliance": [],
+      "notes": "No provider: the events are documents in the shop's own records store (or the server process without one), so its load and storage limits are the records store's."
+    }
+  ],
+  "notes": "No provider and no account."
+}

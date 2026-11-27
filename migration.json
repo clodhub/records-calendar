@@ -1,0 +1,51 @@
+{
+  "format": 1,
+  "stores": [
+    {
+      "id": "events",
+      "schema": {
+        "name": "com.clodhub/calendar-event",
+        "version": "1.0.0",
+        "file": "interfaces/calendar-event.schema.json"
+      }
+    }
+  ],
+  "export": [
+    {
+      "format": "ndjson",
+      "portable": true,
+      "operation": "exportAll",
+      "description": "Records.exportAll of the records store that holds the events: each event is a line of the collection the collection setting names (calendarEvents by default), dates as {\"$date\": ISO text}."
+    },
+    {
+      "format": "ics",
+      "portable": true,
+      "operation": "ics",
+      "description": "Calendar.ics: one calendar's events as iCalendar text (RFC 5545), which Google Calendar and other calendar applications import."
+    }
+  ],
+  "import": [
+    {
+      "format": "ndjson",
+      "portable": true,
+      "operation": "importAll"
+    }
+  ],
+  "steps": [],
+  "verification": {
+    "counts": true,
+    "checksums": "none: compare each calendar's iCalendar feed before and after the move, which is the same text for the same events",
+    "sampleReadBack": 20,
+    "endToEnd": "tests/web.test.ts"
+  },
+  "limits": {
+    "maxMegabytes": 100,
+    "requiresStop": true,
+    "cannotPreserve": [
+      "events kept in the server process without a records store"
+    ]
+  },
+  "retention": {
+    "afterRemovalDays": 0
+  }
+}
