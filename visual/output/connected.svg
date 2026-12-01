@@ -23,7 +23,7 @@
 <text xml:space="preserve" text-anchor="start" x="105.1" y="-229.01" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#edf2fa">Component | Example definition</text>
 <text xml:space="preserve" text-anchor="start" x="136.22" y="-219.01" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#edf2fa">Records calendar</text>
 <text xml:space="preserve" text-anchor="start" x="89.35" y="-209.01" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#edf2fa">pkg:clod/com.clodhub/records&#45;calendar</text>
-<text xml:space="preserve" text-anchor="start" x="125.72" y="-199.01" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#edf2fa">Example version 0.1.0</text>
+<text xml:space="preserve" text-anchor="start" x="125.72" y="-199.01" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#edf2fa">Example version 0.2.0</text>
 <text xml:space="preserve" text-anchor="start" x="18.72" y="-170.76" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#edf2fa">INPUTS</text>
 <text xml:space="preserve" text-anchor="start" x="271.72" y="-170.76" font-family="Helvetica,sans-Serif" font-size="12.00" fill="#edf2fa">OUTPUTS</text>
 <polygon fill="#222b3a" stroke="none" points="12.72,-100.76 12.72,-160.76 178.47,-160.76 178.47,-100.76 12.72,-100.76"/>
@@ -36,7 +36,7 @@
 <text xml:space="preserve" text-anchor="start" x="226.72" y="-141.36" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12.00" fill="#edf2fa">Calendar </text>
 <text xml:space="preserve" text-anchor="start" x="281.47" y="-141.36" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12.00" fill="#65d6ff">●</text>
 <text xml:space="preserve" text-anchor="start" x="188.47" y="-131.26" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#edf2fa">interface: com.clodhub/calendar</text>
-<text xml:space="preserve" text-anchor="start" x="240.22" y="-121.26" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#edf2fa">@ 1.0.0</text>
+<text xml:space="preserve" text-anchor="start" x="240.22" y="-121.26" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#edf2fa">@ 1.1.0</text>
 <text xml:space="preserve" text-anchor="start" x="224.47" y="-111.26" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#edf2fa">provided output</text>
 <text xml:space="preserve" text-anchor="start" x="18.72" y="-84.76" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#edf2fa">Privatekey: [secret reference]</text>
 <text xml:space="preserve" text-anchor="start" x="18.72" y="-59.76" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#edf2fa">Collection: calendarEvents</text>
@@ -57,7 +57,7 @@
 <text xml:space="preserve" text-anchor="start" x="483.97" y="-141.36" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12.00" fill="#65d6ff">●</text>
 <text xml:space="preserve" text-anchor="start" x="491.47" y="-141.36" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12.00" fill="#edf2fa"> Calendar</text>
 <text xml:space="preserve" text-anchor="start" x="445.72" y="-131.26" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#edf2fa">interface: com.clodhub/calendar</text>
-<text xml:space="preserve" text-anchor="start" x="497.47" y="-121.26" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#edf2fa">@ 1.0.0</text>
+<text xml:space="preserve" text-anchor="start" x="497.47" y="-121.26" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#edf2fa">@ 1.1.0</text>
 <text xml:space="preserve" text-anchor="start" x="485.47" y="-111.26" font-family="Helvetica,sans-Serif" font-size="10.00" fill="#edf2fa">required / one</text>
 <polygon fill="#222b3a" stroke="none" points="594.47,-100.76 594.47,-160.76 760.22,-160.76 760.22,-100.76 594.47,-100.76"/>
 <text xml:space="preserve" text-anchor="start" x="647.72" y="-141.36" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12.00" fill="#edf2fa">Records </text>

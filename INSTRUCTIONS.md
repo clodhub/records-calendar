@@ -3,11 +3,11 @@
 ## For the agent
 Select this component for the calendar slot unless the owner wants the bookings in Google Calendar; the recipe's calendar job chooses it as the profile `shop`. Connect the records store to its optional `records` port and leave `collection` at its default. Give reservations the calendar names to book into and to check (for example `bookings`, and `travel` for home visits). Leave `privateKey` unset: it is not used.
 
-- Select package `pkg:clod/com.clodhub/records-calendar` version `0.1.0`.
+- Select package `pkg:clod/com.clodhub/records-calendar` version `0.2.0`.
 - Settings to configure:
   - `privateKey` (string, identifier; optional; secret, supplied only by reference)
   - `collection` (string, identifier; optional; default `calendarEvents`)
-- Connect the provided `calendar` (com.clodhub/calendar 1.0.0) to the consumer that needs it.
+- Connect the provided `calendar` (com.clodhub/calendar 1.1.0) to the consumer that needs it.
 - Connect `records` from the records slot. It is optional: without it the events stay in the server process and are lost on restart.
 - Secrets are given by reference (`secretRef`) only, never by value; this component has none it uses.
 

@@ -14,7 +14,7 @@ const block = (start: string, end: string, day = "05") => ({ start: at(start, da
 const day = { from: at("00:00"), to: at("00:00", "06") };
 const now = () => new Date("2026-05-01T12:30:00.000Z");
 const event = (fields: Record<string, unknown> = {}) => ({
-  calendar: "bookings", start: at("09:00"), end: at("10:00"), summary: "Relaxing Massage - Sam P.", description: "Client: Sam P.",
+  calendar: "bookings", start: at("09:00"), end: at("10:00"), summary: "Example service 1 - Sam P.", description: "Client: Sam P.",
   timeZone: "Europe/Madrid", ...fields,
 }) as never;
 let collections = 0;
@@ -40,8 +40,8 @@ test("the settings template names only declared plain settings and renders to th
   assert.deepEqual(installedSettings(), DEFAULT_SETTINGS);
   assert.equal(DEFAULT_SETTINGS.collection, EVENTS_COLLECTION);
   assert.deepEqual(settingsFrom({ collection: "{{collection}}" }), DEFAULT_SETTINGS);
-  assert.deepEqual(settingsFrom({ collection: "studio_events" }), { collection: "studio_events" });
-  for (const collection of ["studio-events", "1events", "", 5]) assert.throws(() => settingsFrom({ collection }), RangeError);
+  assert.deepEqual(settingsFrom({ collection: "shop_events" }), { collection: "shop_events" });
+  for (const collection of ["shop-events", "1events", "", 5]) assert.throws(() => settingsFrom({ collection }), RangeError);
   assert.throws(() => createCalendar({ settings: { collection: "no spaces" } }), RangeError);
   assert.throws(() => createCalendar({ records: {} as never }), RangeError);
 });
@@ -81,7 +81,7 @@ test("events are documents of the records collection in the shape of calendar-ev
   const created = await calendar.createEvent(event({ timeZone: "europe/madrid", description: "Client: Sam P.\nPhone: +44 20 7946 0000" }));
   const documents = await store.collection(EVENTS_COLLECTION).find({});
   assert.deepEqual(documents, [{
-    _id: created!.id, calendar: "bookings", start: at("09:00"), end: at("10:00"), summary: "Relaxing Massage - Sam P.",
+    _id: created!.id, calendar: "bookings", start: at("09:00"), end: at("10:00"), summary: "Example service 1 - Sam P.",
     description: "Client: Sam P.\nPhone: +44 20 7946 0000", timeZone: "Europe/Madrid", createdAt: now(),
   }]);
   assert.deepEqual((await store.collection(EVENTS_COLLECTION).listIndexes()).map((index) => index.key), [{ calendar: 1, end: 1 }]);
@@ -91,9 +91,9 @@ test("events are documents of the records collection in the shape of calendar-ev
   assert.deepEqual(Object.keys(line.document).sort(), [...schema.required].sort());
   for (const key of Object.keys(line.document)) assert.ok(key in schema.properties, key);
   for (const key of ["start", "end", "createdAt"]) assert.deepEqual(Object.keys(line.document[key]), ["$date"]);
-  const other = createCalendar({ records: store, settings: { collection: "studioEvents" } });
+  const other = createCalendar({ records: store, settings: { collection: "shopEvents" } });
   await other.createEvent(event());
-  assert.equal(await store.collection("studioEvents").countDocuments({}), 1);
+  assert.equal(await store.collection("shopEvents").countDocuments({}), 1);
   assert.equal(await store.collection(EVENTS_COLLECTION).countDocuments({}), 1);
 });
 
@@ -132,12 +132,12 @@ test("a calendar without a name is left out, and with none the query is null", a
 test("deleting removes only that calendar's event; unknown and repeated deletes are false", async () => {
   const store = createStore({ now });
   const calendar = createCalendar({ records: store });
-  const massage = await calendar.createEvent(event());
+  const booked = await calendar.createEvent(event());
   const travel = await calendar.createEvent(event({ calendar: "travel", start: at("08:00"), end: at("09:00") }));
-  assert.equal(await calendar.deleteEvent({ calendar: "travel", id: massage!.id }), false);
+  assert.equal(await calendar.deleteEvent({ calendar: "travel", id: booked!.id }), false);
   assert.equal(await calendar.deleteEvent({ calendar: "bookings", id: "0b6c3a52-2a43-4c38-9d1f-000000000000" }), false);
-  assert.equal(await calendar.deleteEvent({ calendar: "bookings", id: massage!.id }), true);
-  assert.equal(await calendar.deleteEvent({ calendar: "bookings", id: massage!.id }), false);
+  assert.equal(await calendar.deleteEvent({ calendar: "bookings", id: booked!.id }), true);
+  assert.equal(await calendar.deleteEvent({ calendar: "bookings", id: booked!.id }), false);
   assert.deepEqual(await calendar.busy({ calendars: ["bookings", "travel"], ...day }), [block("08:00", "09:00")]);
   assert.equal(await calendar.deleteEvent({ calendar: travel!.calendar, id: travel!.id }), true);
   assert.equal(await store.collection(EVENTS_COLLECTION).countDocuments({}), 0);
@@ -238,12 +238,12 @@ test("iCalendar text: escaped values, UTC times and lines folded at 75 octets wi
 test("the feed of one event is exactly this text", () => {
   const kept: CalendarEvent = {
     _id: "6f1c8f5e-3d0a-4c56-9a9e-1b2c3d4e5f60", calendar: "bookings", start: at("09:00"), end: at("10:00"),
-    summary: "Relaxing Massage, 60 min; Sam P.", description: "Client: Sam P.\nNotes: back\\neck", timeZone: "Europe/Madrid", createdAt: now(),
+    summary: "Example service 1, 60 min; Sam P.", description: "Client: Sam P.\nNotes: back\\neck", timeZone: "Europe/Madrid", createdAt: now(),
   };
   assert.equal(icsCalendar("bookings", [kept]), [
     "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//clodhub//records-calendar//EN", "CALSCALE:GREGORIAN", "X-WR-CALNAME:bookings",
     "BEGIN:VEVENT", "UID:6f1c8f5e-3d0a-4c56-9a9e-1b2c3d4e5f60", "DTSTAMP:20260501T123000Z", "DTSTART:20260505T090000Z",
-    "DTEND:20260505T100000Z", "SUMMARY:Relaxing Massage\\, 60 min\\; Sam P.", "DESCRIPTION:Client: Sam P.\\nNotes: back\\\\neck",
+    "DTEND:20260505T100000Z", "SUMMARY:Example service 1\\, 60 min\\; Sam P.", "DESCRIPTION:Client: Sam P.\\nNotes: back\\\\neck",
     "END:VEVENT", "END:VCALENDAR", "",
   ].join("\r\n"));
   const empty = icsCalendar("travel", [{ ...kept, description: "" }]);
@@ -252,7 +252,7 @@ test("the feed of one event is exactly this text", () => {
 
 test("the feed holds one calendar's events that overlap the range, in time order", async () => {
   const calendar = createCalendar({ records: createStore({ now }), now });
-  const late = await calendar.createEvent(event({ start: at("15:00"), end: at("16:00"), summary: "Deep Facial - Jo K." }));
+  const late = await calendar.createEvent(event({ start: at("15:00"), end: at("16:00"), summary: "Example service 2 - Jo K." }));
   const early = await calendar.createEvent(event());
   await calendar.createEvent(event({ calendar: "travel" }));
   await calendar.createEvent(event({ start: at("09:00", "06"), end: at("10:00", "06") }));
@@ -279,19 +279,19 @@ test("the events move to another records store with exportAll and importAll (mig
 test("the copies google-calendar keeps are events this calendar takes over", async () => {
   const store = createStore({ now });
   await store.collection(EVENTS_COLLECTION).insertOne({
-    _id: "a1b2c3d4e5f6g7h8", calendar: "studio@group.calendar.google.com", start: at("12:00"), end: at("13:00"),
-    summary: "Deep Facial - Jo K.", description: "", timeZone: "Europe/Madrid", createdAt: now(), provider: "google",
+    _id: "a1b2c3d4e5f6g7h8", calendar: "shop@group.calendar.google.com", start: at("12:00"), end: at("13:00"),
+    summary: "Example service 2 - Jo K.", description: "", timeZone: "Europe/Madrid", createdAt: now(), provider: "google",
   });
   const calendar = createCalendar({ records: store });
-  assert.deepEqual(await calendar.busy({ calendars: ["studio@group.calendar.google.com"], ...day }), [block("12:00", "13:00")]);
-  assert.equal(await calendar.deleteEvent({ calendar: "studio@group.calendar.google.com", id: "a1b2c3d4e5f6g7h8" }), true);
+  assert.deepEqual(await calendar.busy({ calendars: ["shop@group.calendar.google.com"], ...day }), [block("12:00", "13:00")]);
+  assert.equal(await calendar.deleteEvent({ calendar: "shop@group.calendar.google.com", id: "a1b2c3d4e5f6g7h8" }), true);
 });
 
-test("the example books a treatment, reads the feed and cancels", async () => {
+test("the example books a service, reads the feed and cancels", async () => {
   const store = createStore();
   const result = await bookAndCancel(store);
   assert.deepEqual(result.busy, [{ start: "2026-06-02T08:00:00.000Z", end: "2026-06-02T09:00:00.000Z" }]);
-  assert.ok(result.feed?.includes("SUMMARY:Relaxing Massage - Sam P.\r\n"));
+  assert.ok(result.feed?.includes("SUMMARY:Example service 1 - Sam P.\r\n"));
   assert.equal(result.cancelled, true);
   assert.equal(await store.collection(EVENTS_COLLECTION).countDocuments({}), 0);
 });

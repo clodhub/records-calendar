@@ -1,6 +1,6 @@
 import { createCalendar } from "../implementation/server/index.ts";
 
-// Example Studio books a treatment on its own calendar, reads the day's busy times and the owner's iCalendar feed, then cancels.
+// Example Shop books a service on its own calendar, reads the day's busy times and the owner's iCalendar feed, then cancels.
 export async function bookAndCancel(records?: { collection(name: string): unknown }) {
   const calendar = createCalendar({ records });
   const day = { from: new Date("2026-06-02T00:00:00Z"), to: new Date("2026-06-03T00:00:00Z") };
@@ -8,7 +8,7 @@ export async function bookAndCancel(records?: { collection(name: string): unknow
     calendar: "bookings",
     start: new Date("2026-06-02T08:00:00Z"),
     end: new Date("2026-06-02T09:00:00Z"),
-    summary: "Relaxing Massage - Sam P.",
+    summary: "Example service 1 - Sam P.",
     description: "Client: Sam P.\nEmail: sam@example.com",
     timeZone: "Europe/Madrid",
   });

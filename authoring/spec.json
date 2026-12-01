@@ -1,6 +1,6 @@
 {
   "name": "records-calendar",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "sourceRevision": "219d7dc979278f850fe0efd83c5e11eee26c3217",
   "title": "Records calendar",
   "description": "The shop's own calendar: booking events kept as documents in its records store, their busy times, and an iCalendar feed the owner subscribes to from any calendar application. No outside account.",
@@ -18,7 +18,7 @@
     {
       "id": "calendar",
       "type": "com.clodhub/calendar",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "path": "interfaces/calendar.json"
     }
   ],
@@ -66,12 +66,12 @@
     "implementation/server/settings.ts"
   ],
   "text": {
-    "purpose": "The web shop books treatments into calendars and asks them which times are taken. This component is the shop's own calendar: each booking is an event document in the records store the shop already has, so it needs no outside account. Calendars are names the owner chooses, such as `bookings` and `travel`. `busy` gives the times taken within a range, cut to it and in time order; `createEvent` and `deleteEvent` add and remove bookings; `ics` writes one calendar's events as iCalendar text (RFC 5545), which the storefront serves at a secret address so the owner sees the bookings in any calendar application. It implements the calendar class, as google-calendar does, and both keep events in the same document shape (`interfaces/calendar-event.schema.json`), so a shop moves between the two with its events.",
+    "purpose": "The web shop books appointments into calendars and asks them which times are taken. This component is the shop's own calendar: each booking is an event document in the records store the shop already has, so it needs no outside account. Calendars are names the owner chooses, such as `bookings` and `travel`. `busy` gives the times taken within a range, cut to it and in time order; `createEvent` and `deleteEvent` add and remove bookings; `ics` writes one calendar's events as iCalendar text (RFC 5545), which the storefront serves at a secret address so the owner sees the bookings in any calendar application. It implements the calendar class, as google-calendar does, and both keep events in the same document shape (`interfaces/calendar-event.schema.json`), so a shop moves between the two with its events.",
     "userInputs": "`collection` names the records collection that holds the events (default `calendarEvents`, the name google-calendar uses for its copies). `privateKey` is part of the calendar class and is not used here.",
     "integration": "Server only. The application creates the calendar once per process with `createCalendar({ records })`, passing the store it opened for the records slot, and gives it to reservations with the calendar names to book into and to check (for example `calendars: { bookings: \"bookings\", travel: \"travel\", busy: [\"bookings\", \"travel\"] }`). Without a store, and with `simulate: true`, the events stay in the server process and are lost on restart: for trials and tests. Every operation fails open: when the store cannot be reached, `busy` and `createEvent` give null, `deleteEvent` false and `ics` null, each logged, and reservations goes ahead. Arguments outside their shape (a calendar list that is not a list, an end before its start, an unknown time zone) throw `RangeError`. The feed: the storefront answers a request for an address with a long random part (the feed holds client names) with `await calendar.ics(\"bookings\", from, to)` and the content type `text/calendar; charset=utf-8`, for example for 30 days back to a year ahead.",
     "infrastructure": "No service or account: the events are documents in the shop's records store, about half a kilobyte each, with one index on calendar and end time that the component creates on first use. Load and storage are the records store's.",
     "verification": "`tests/web.test.ts` checks the settings template and its defaults, busy blocks cut to the range with touching events left out (the source's overlap rule), events in the process without a store, the stored documents against `interfaces/calendar-event.schema.json` and their index, busy over several calendars and days, calendars without names, deletes of another calendar's and of unknown events, a failing store (fail open, logged), the index tried again after a failure, simulated mode, argument errors, iCalendar escaping, folding at 75 octets and UTC times, an exact feed, the move to another store by export and import, copies written by google-calendar taken over, and the example. The calendar class's own suite (`classes/calendar-class/check.mjs`) checks the shared contract in simulated mode, including the feed.",
-    "scenarios": "A small studio books massages online: each booking lands in `bookings` in its records store, and the owner's phone shows them through the iCalendar subscription. Home visits book into `travel` as well, so the travel time is busy too. A shop without a Google account starts here; one that used google-calendar keeps the copies it made and goes on here with them.",
+    "scenarios": "A small shop takes bookings online: each booking lands in `bookings` in its records store, and the owner's phone shows them through the iCalendar subscription. Home visits book into `travel` as well, so the travel time is busy too. A shop without a Google account starts here; one that used google-calendar keeps the copies it made and goes on here with them.",
     "updates": "Patch updates replace the files only; the event documents follow `interfaces/calendar-event.schema.json`, which every version reads. Removing the component leaves the events collection in the records store."
   },
   "agentInstructions": "Select this component for the calendar slot unless the owner wants the bookings in Google Calendar; the recipe's calendar job chooses it as the profile `shop`. Connect the records store to its optional `records` port and leave `collection` at its default. Give reservations the calendar names to book into and to check (for example `bookings`, and `travel` for home visits). Leave `privateKey` unset: it is not used.",
@@ -209,13 +209,13 @@
     {
       "reference": {
         "name": "pkg:clod/com.clodhub/calendar-class",
-        "version": "1.0.0",
-        "digest": "f126f067474ddcda0378b0c8dad9c54bba828fc1a434c6cde8b5fc102719857b"
+        "version": "1.1.0",
+        "digest": "ab738d61f5fecdc8895ae834f2fd10ab70be2f554b08fc41816732b7e6ef5bc1"
       },
       "descriptor": {
         "format": 3,
         "name": "pkg:clod/com.clodhub/calendar-class",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "title": "Calendar",
         "summary": "Events on calendars the owner names, their busy times and deletion, kept in the shop's records store or an outside calendar service, with a simulated mode",
         "category": "scheduling/calendars",
@@ -223,7 +223,7 @@
         "provides": [
           {
             "type": "com.clodhub/calendar",
-            "version": "1.0.0",
+            "version": "1.1.0",
             "path": "classes/calendar-class/calendar.json",
             "modules": {
               "server": [
@@ -260,11 +260,11 @@
           },
           {
             "path": "classes/calendar-class/calendar.json",
-            "digest": "5a92a8bcbd7b5f7110384377c4ba649239d300455412239f424ca0929f2e45f6"
+            "digest": "2323e7b928be753f7c629d9a9efed85eb406d568c78ee45911cab7a341eb6476"
           },
           {
             "path": "classes/calendar-class/check.mjs",
-            "digest": "425194c464dccc3b524027e66d6606b349fe4f50ed4ddc4d991160920cd7bba0"
+            "digest": "9f2dc6b2d1a82c844885d05e2cd9dc2bfedfe9204c49c94f15ab698c6796d36a"
           },
           {
             "path": "classes/calendar-class/runtime.mjs",
@@ -301,8 +301,8 @@
   "implements": [
     {
       "name": "pkg:clod/com.clodhub/calendar-class",
-      "version": "1.0.0",
-      "digest": "f126f067474ddcda0378b0c8dad9c54bba828fc1a434c6cde8b5fc102719857b"
+      "version": "1.1.0",
+      "digest": "ab738d61f5fecdc8895ae834f2fd10ab70be2f554b08fc41816732b7e6ef5bc1"
     }
   ],
   "release": {

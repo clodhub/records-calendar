@@ -1,7 +1,7 @@
 # Records calendar component
 
 ## Purpose and facilities
-The web shop books treatments into calendars and asks them which times are taken. This component is the shop's own calendar: each booking is an event document in the records store the shop already has, so it needs no outside account. Calendars are names the owner chooses, such as `bookings` and `travel`. `busy` gives the times taken within a range, cut to it and in time order; `createEvent` and `deleteEvent` add and remove bookings; `ics` writes one calendar's events as iCalendar text (RFC 5545), which the storefront serves at a secret address so the owner sees the bookings in any calendar application. It implements the calendar class, as google-calendar does, and both keep events in the same document shape (`interfaces/calendar-event.schema.json`), so a shop moves between the two with its events.
+The web shop books appointments into calendars and asks them which times are taken. This component is the shop's own calendar: each booking is an event document in the records store the shop already has, so it needs no outside account. Calendars are names the owner chooses, such as `bookings` and `travel`. `busy` gives the times taken within a range, cut to it and in time order; `createEvent` and `deleteEvent` add and remove bookings; `ics` writes one calendar's events as iCalendar text (RFC 5545), which the storefront serves at a secret address so the owner sees the bookings in any calendar application. It implements the calendar class, as google-calendar does, and both keep events in the same document shape (`interfaces/calendar-event.schema.json`), so a shop moves between the two with its events.
 
 Facilities: `calendar` (Events on calendars the owner names, busy times within a range and deletion, kept in the shop's records store); `ics-feed` (One calendar's events as iCalendar text (RFC 5545), for subscribing from a calendar application).
 
@@ -23,7 +23,7 @@ Dependencies: none.
 `tools.lock.json` pins verification tools: node 26.5. Licence: `Apache-2.0` (`LICENCE`, `NOTICE`).
 
 ## Provided interfaces
-- `interfaces/calendar.json` defines `calendar` (com.clodhub/calendar) version 1.0.0.
+- `interfaces/calendar.json` defines `calendar` (com.clodhub/calendar) version 1.1.0.
 
 ## Required interfaces
 - `records` (com.clodhub/records) version 1.0.0, supplied by the recipe or application (optional; may stay unconnected).
@@ -43,7 +43,7 @@ No service or account: the events are documents in the shop's records store, abo
 - `node --test tests/web.test.ts` (web, required-local; tools: node 26.5)
 
 ## Scenarios and presentation
-A small studio books massages online: each booking lands in `bookings` in its records store, and the owner's phone shows them through the iCalendar subscription. Home visits book into `travel` as well, so the travel time is busy too. A shop without a Google account starts here; one that used google-calendar keeps the copies it made and goes on here with them.
+A small shop takes bookings online: each booking lands in `bookings` in its records store, and the owner's phone shows them through the iCalendar subscription. Home visits book into `travel` as well, so the travel time is busy too. A shop without a Google account starts here; one that used google-calendar keeps the copies it made and goes on here with them.
 
 ## Updates and removal
 Patch updates replace the files only; the event documents follow `interfaces/calendar-event.schema.json`, which every version reads. Removing the component leaves the events collection in the records store.
